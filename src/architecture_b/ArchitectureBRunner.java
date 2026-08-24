@@ -15,7 +15,7 @@ public class ArchitectureBRunner {
         List<ClientHandler> clients = new ArrayList<>();
         List<Thread> clientThreads = new ArrayList<>();
 
-        // 1. Initialize 4 connected user sessions (Dedicated Thread per User)
+        
         String[] usernames = {"Alice", "Bob", "Charlie", "Diana"};
         for (String name : usernames) {
             ClientHandler handler = new ClientHandler(name, registry);
@@ -28,22 +28,22 @@ public class ArchitectureBRunner {
 
         sleep(300);
 
-        // 2. Demonstration: Broadcasting messages
+       
         System.out.println("\n--- DEMO 1: Message Broadcasting ---");
-        clients.get(0).sendMessage("Hello everyone! Glad to be here."); // Alice sends
+        clients.get(0).sendMessage("Hello everyone! Glad to be here."); 
         sleep(500);
 
-        clients.get(1).sendMessage("Hey Alice! Welcome to the chat.");  // Bob sends
+        clients.get(1).sendMessage("Hey Alice! Welcome to the chat.");  
         sleep(500);
 
-        // 3. Demonstration: Concurrent Broadcast vs. Disconnect (Race Condition Edge Case)
+       
         System.out.println("\n--- DEMO 2: Broadcast during Concurrent Disconnect (No CME) ---");
         Thread broadcastThread = new Thread(() -> {
             clients.get(2).sendMessage("I am sending an important broadcast to all active members!"); // Charlie sends
         }, "Broadcaster-Charlie");
 
         Thread disconnectThread = new Thread(() -> {
-            clients.get(1).disconnect(); // Bob disconnects at the exact same moment
+            clients.get(1).disconnect(); 
         }, "Disconnector-Bob");
 
         broadcastThread.start();
@@ -58,7 +58,7 @@ public class ArchitectureBRunner {
 
         sleep(600);
 
-        // 4. Demonstration: Graceful shutdown of remaining sessions
+        
         System.out.println("\n--- DEMO 3: Graceful Teardown of All Remaining Sessions ---");
         for (ClientHandler client : clients) {
             client.disconnect();

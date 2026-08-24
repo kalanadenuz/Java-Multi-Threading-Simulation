@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 public class UserRegistry {
-    // CopyOnWriteArrayList prevents ConcurrentModificationException during broadcast vs disconnect collisions
     private final List<ClientHandler> activeClients = new CopyOnWriteArrayList<>();
 
     public void registerClient(ClientHandler client) {
@@ -19,13 +18,11 @@ public class UserRegistry {
         }
     }
 
-    /**
-     * Broadcasts a message to all active users except the sender.
-     */
+    
     public void broadcast(String senderUsername, String message) {
         for (ClientHandler client : activeClients) {
             if (!client.getUsername().equals(senderUsername)) {
-                // Simulate micro-delay during iteration to test concurrent modification resistance
+                
                 try {
                     Thread.sleep(20);
                 } catch (InterruptedException e) {

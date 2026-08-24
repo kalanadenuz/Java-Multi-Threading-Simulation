@@ -15,7 +15,7 @@ public class InventoryStore {
 
     public boolean purchase(String customerId, int quantity) {
         if (!synchronizedMode) {
-            // Unsynchronized path: Deliberate race condition demonstration
+            
             if (stock >= quantity) {
                 try {
                     Thread.sleep(10); // Context switch amplifier
@@ -30,7 +30,7 @@ public class InventoryStore {
                 return false;
             }
         } else {
-            // Synchronized path: Thread-safe using ReentrantLock
+            
             lock.lock();
             try {
                 if (stock >= quantity) {

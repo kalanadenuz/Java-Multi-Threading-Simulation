@@ -13,8 +13,7 @@ public class ArchitectureCRunner {
 
         GameBoard board = new GameBoard();
 
-        // Moves sequence designed to demonstrate turns, win check, and deadlock prevention
-        // Board outcome: Player X wins top row (0,0), (0,1), (0,2)
+        
         List<int[]> movesX = Arrays.asList(
                 new int[]{0, 0}, // Turn 1 (X)
                 new int[]{0, 1}, // Turn 3 (X)
@@ -32,7 +31,7 @@ public class ArchitectureCRunner {
 
         Logger.log("GAME", "Starting Tic-Tac-Toe match between Thread-PlayerX and Thread-PlayerO...");
 
-        // Start both threads simultaneously
+        
         threadX.start();
         threadO.start();
 
